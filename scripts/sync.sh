@@ -2,8 +2,8 @@
 # Publish the latest GitHub release of each app below to this F-Droid repo.
 #   scripts/sync.sh              download, sign the index, commit and push
 #   scripts/sync.sh --no-push    stop before committing
-# Normally run by .github/workflows/publish.yml. It also runs on the Mac holding
-# fdroid/keystore.p12, which is the backup of the key in the workflow's secrets.
+# Normally run by scripts/publish.sh on omarchy, with .github/workflows/publish.yml as the
+# fallback. It also runs on the Mac, which holds the backup of fdroid/keystore.p12.
 set -euo pipefail
 
 # GitHub repo | release asset patterns (space-separated, any may match) | SHA-256 of the signing certificate
