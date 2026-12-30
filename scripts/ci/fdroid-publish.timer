@@ -1,0 +1,9 @@
+[Unit]
+Description=F-Droid repo: look for new releases every minute
+
+[Timer]
+OnActiveSec=10s
+OnUnitInactiveSec=1min
+
+[Install]
+WantedBy=timers.target

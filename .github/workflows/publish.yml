@@ -1,6 +1,7 @@
 name: Publish
 
-# Publishes each app's latest GitHub release: see scripts/sync.sh. The repo
+# The fallback for scripts/publish.sh, which normally publishes within minutes of a release.
+# This waits for it, then publishes whatever it hasn't (it's off, say): see scripts/sync.sh. The repo
 # signing key is only in the fdroid-publish environment, which only main can
 # use. App release workflows trigger this. Never add a pull_request trigger here.
 on:
@@ -19,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     environment: fdroid-publish
     steps:
+      - name: Give omarchy time to publish it
+        run: sleep 600
+
       - uses: actions/checkout@v7
 
       - uses: actions/setup-java@v6

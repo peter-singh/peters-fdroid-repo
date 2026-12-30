@@ -17,12 +17,17 @@ Or scan this QR code:
 
 ## Publishing
 
-`.github/workflows/publish.yml` runs `scripts/sync.sh`, publishing each app's latest GitHub release. Each app's release workflow triggers it when a merge bumps the version. To run it by hand:
+omarchy, one of our own machines, looks for new releases of the apps every minute (`scripts/publish.sh`, run by the systemd user timer in `scripts/ci/`). It publishes them with `scripts/sync.sh` and reports the result as a `publish` status on the commit. A change to an app's metadata here is published the same way.
+
+- See what it's doing: `ssh omarchy journalctl --user -fu fdroid-publish`.
+- Set up another machine: `scripts/ci/install.sh`.
+
+`.github/workflows/publish.yml` is the fallback. Some app release workflows still trigger it; it waits 10 minutes, then publishes only what omarchy hasn't. To run it by hand:
 
 ```
 gh workflow run publish.yml -R peter-singh/peters-fdroid-repo
 ```
 
-The repo signing key and config are secrets in the `fdroid-publish` environment, which only `main` can use. `FDROID_APPS_TOKEN` there has read access to the app repos' releases; when it expires, the workflow fails until it's replaced.
+For that, the repo signing key and config are also secrets in the `fdroid-publish` environment, which only `main` can use. `FDROID_APPS_TOKEN` there has read access to the app repos' releases; when it expires, the workflow fails until it's replaced.
 
-Keep `fdroid/keystore.p12` on the Mac: secrets can't be read back, and losing the key means every client has to add the repo again. `scripts/sync.sh` also runs there as a fallback.
+Keep `fdroid/keystore.p12` on the Mac: secrets can't be read back, and losing the key means every client has to add the repo again. `scripts/sync.sh` runs there too.

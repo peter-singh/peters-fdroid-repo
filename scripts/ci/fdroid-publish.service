@@ -1,0 +1,10 @@
+[Unit]
+Description=F-Droid repo: publish the apps' new releases
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/usr/bin/core_perl
+Environment=ANDROID_HOME=%h/Android/Sdk
+ExecStart=/bin/sh -c 'JAVA_HOME="$$(mise where java@temurin-21)" exec %h/ci/fdroid/scripts/publish.sh'
+TimeoutStartSec=30min
+Nice=10
